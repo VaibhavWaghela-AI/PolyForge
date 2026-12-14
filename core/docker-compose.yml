@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # 1. The Message Broker
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  # 2. The Waiter (FastAPI)
+  api:
+    build: .
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    volumes:
+      - .:/app # Maps your local code to the container so you can edit live
+      - E:/AI_Models_Cache:/models # Maps your E: drive cache so it doesn't re-download 20GB of models!
+    environment:
+      - HF_HOME=/models
+
+  # 3. The Chef (Celery Worker)
+  worker:
+    build: .
+    command: celery -A worker.celery_app worker --loglevel=info
+    depends_on:
+      - redis
+    volumes:
+      - .:/app
+      - E:/AI_Models_Cache:/models
+    environment:
+      - HF_HOME=/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]

@@ -1,0 +1,8 @@
+# PolyForge — Tool paths template
+# Copy this file to tool_paths.yaml and update the paths for YOUR machine.
+#
+#   cp tool_paths.example.yaml tool_paths.yaml   (then edit)
+#
+# tool_paths.yaml is git-ignored so each developer keeps their own copy.
+
+blender: "C:\\Program Files\\Blender Foundation\\Blender 4.3\\blender.exe"

@@ -1,0 +1,15 @@
+# Python / venv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and machine-specific config (never commit)
+.env
+config/tool_paths.yaml
+
+# Generated at runtime: models, adapters, meshes
+outputs/
+
+# Third-party engine, cloned separately (see README)
+Hunyuan3D-2GP/

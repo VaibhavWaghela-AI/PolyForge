@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+celery
+redis
+transformers
+diffusers
+gradio_client
+pillow
+accelerate
+xformers
